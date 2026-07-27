@@ -2,58 +2,86 @@
 
 <p align="center">
 
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.0.7-6DB33F?logo=springboot&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-Authentication-000000?logo=jsonwebtokens)
+
+</p>
+
+<p align="center">
+
 A modern full-stack Expense Tracker built using <b>Spring Boot</b>, <b>React</b>, <b>TypeScript</b>, <b>Tailwind CSS</b>, and <b>MySQL</b>.
 
-Track expenses, manage categories, visualize spending, and securely manage your finances with JWT authentication.
+Track expenses, manage categories, visualize spending, and securely manage your finances using JWT Authentication.
 
 </p>
 
 ---
 
-## 📖 Overview
+# 📑 Table of Contents
 
-SpendWise is a full-stack expense tracking application that helps users manage their daily expenses through a secure and intuitive interface.
-
-The application provides:
-
-- Secure JWT Authentication
-- User-specific Expense Management
-- User-specific Categories
-- Interactive Dashboard
-- Search & Filtering
-- Sorting & Pagination
-- Responsive UI
-- RESTful API
-
-The project follows a layered Spring Boot architecture on the backend and a component-based React architecture on the frontend.
+- [Overview](#-overview)
+- [Features](#-features)
+- [Tech Stack](#-tech-stack)
+- [Project Structure](#-project-structure)
+- [Architecture](#-architecture)
+- [Screenshots](#-screenshots)
+- [API Documentation](#-api-documentation)
+- [Installation](#-installation)
+- [Environment Variables](#-environment-variables)
+- [Future Enhancements](#-future-enhancements)
+- [Author](#-author)
 
 ---
 
-## ✨ Features
+# 📖 Overview
 
-### 🔐 Authentication
+SpendWise is a full-stack expense tracking application that enables users to securely manage their personal finances through a modern and responsive interface.
+
+The application provides:
+
+- 🔐 Secure JWT Authentication
+- 💸 User-specific Expense Management
+- 📂 User-specific Categories
+- 📊 Interactive Dashboard
+- 🔍 Search & Filtering
+- ↕ Sorting & Pagination
+- 📱 Responsive UI
+- 🌐 RESTful API
+
+The backend follows a layered Spring Boot architecture while the frontend follows a reusable component-based React architecture.
+
+---
+
+# ✨ Features
+
+## 🔐 Authentication
 
 - User Registration
 - User Login
 - JWT Authentication
-- Password Encryption using BCrypt
+- Password Encryption (BCrypt)
 - Protected Routes
 
 ---
 
-### 💸 Expense Management
+## 💸 Expense Management
 
 - Add Expense
 - Update Expense
 - Delete Expense
 - Search Expenses
 - Filter by Category
-- Sort by Date / Amount
+- Sort by Date
+- Sort by Amount
 - Pagination
 
 ---
 
-### 📂 Category Management
+## 📂 Category Management
 
 - Add Category
 - Update Category
@@ -62,7 +90,7 @@ The project follows a layered Spring Boot architecture on the backend and a comp
 
 ---
 
-### 📊 Dashboard
+## 📊 Dashboard
 
 - Total Expenses
 - Monthly Expense Summary
@@ -72,7 +100,7 @@ The project follows a layered Spring Boot architecture on the backend and a comp
 
 ---
 
-### ⚙ Additional Features
+## ⚙ Additional Features
 
 - Global Exception Handling
 - DTO Pattern
@@ -82,6 +110,7 @@ The project follows a layered Spring Boot architecture on the backend and a comp
 - Toast Notifications
 
 ---
+
 # 🛠 Tech Stack
 
 ## Frontend
@@ -125,9 +154,11 @@ The project follows a layered Spring Boot architecture on the backend and a comp
 - Git
 - GitHub
 
+---
+
 # 📁 Project Structure
 
-```
+```text
 SpendWise
 │
 ├── backend
@@ -154,32 +185,100 @@ SpendWise
 │   └── types
 │
 ├── screenshots
+│   ├── login.png
+│   ├── register.png
+│   ├── dashboard.png
+│   ├── expenses.png
+│   ├── categories.png
+│   ├── add-expense.png
+│   └── swagger.png
 │
-└── README.md
+├── README.md
+└── .gitignore
 ```
+
+---
+
 # 🏗 Architecture
 
+```text
+                    React + TypeScript
+                            │
+                            ▼
+                    Axios API Client
+                            │
+                            ▼
+                 Spring Boot REST API
+                            │
+                            ▼
+                 Spring Security + JWT
+                            │
+                            ▼
+                     Service Layer
+                            │
+                            ▼
+                   Repository Layer
+                            │
+                            ▼
+                      MySQL Database
 ```
-React + TypeScript
-        │
-        ▼
-Axios API Client
-        │
-        ▼
-Spring Boot REST API
-        │
-        ▼
-Spring Security + JWT
-        │
-        ▼
-Service Layer
-        │
-        ▼
-Repository Layer
-        │
-        ▼
-MySQL Database
+
+---
+
+# 📸 Screenshots
+
+## 🔐 Login
+
+![Login](screenshots/login.png)
+
+---
+
+## 📝 Register
+
+![Register](screenshots/register.png)
+
+---
+
+## 📊 Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+---
+
+## 💸 Expenses
+
+![Expenses](screenshots/expenses.png)
+
+---
+
+## 📂 Categories
+
+![Categories](screenshots/categories.png)
+
+---
+
+## ➕ Add Expense
+
+![Add Expense](screenshots/add-expense.png)
+
+---
+
+## 📚 Swagger API
+
+![Swagger](screenshots/swagger.png)
+
+---
+
+# 📚 API Documentation
+
+Swagger UI is available after starting the backend.
+
 ```
+http://localhost:8081/swagger-ui/index.html
+```
+
+---
+
 # ⚙ Installation
 
 ## Clone Repository
@@ -197,10 +296,12 @@ cd SpendWise
 ```bash
 cd backend
 
+mvn clean install
+
 mvn spring-boot:run
 ```
 
-Backend runs on
+Backend runs at
 
 ```
 http://localhost:8081
@@ -218,16 +319,19 @@ npm install
 npm run dev
 ```
 
-Frontend runs on
+Frontend runs at
 
 ```
 http://localhost:5173
 ```
+
+---
+
 # 🔑 Environment Variables
 
 ## Backend
 
-Configure `application.properties`
+Configure `src/main/resources/application.properties`
 
 ```properties
 spring.datasource.url=
@@ -248,15 +352,22 @@ Create a `.env`
 ```env
 VITE_API_URL=http://localhost:8081
 ```
+
+---
+
 # 🚀 Future Enhancements
 
-- Export Expenses to CSV/PDF
-- Dark Mode
+- Export Expenses to CSV
+- Export Expenses to PDF
 - Budget Planning
+- Dark Mode
 - Email Reports
 - Profile Management
 - Multi-Currency Support
-- Mobile App
+- Mobile Application
+
+---
+
 # 👨‍💻 Author
 
 **Bharath K**
@@ -265,5 +376,10 @@ Computer Science and Engineering Student
 
 SSN College of Engineering
 
-GitHub:
+GitHub
+
 https://github.com/bharathk572
+
+---
+
+## ⭐ If you found this project useful, consider giving it a star!
