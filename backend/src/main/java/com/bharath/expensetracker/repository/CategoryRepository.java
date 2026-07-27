@@ -1,0 +1,26 @@
+package com.bharath.expensetracker.repository;
+
+import com.bharath.expensetracker.entity.Category;
+import com.bharath.expensetracker.entity.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface CategoryRepository extends JpaRepository<Category, Long> {
+
+    List<Category> findByUser(User user);
+
+    Optional<Category> findByNameAndUser(
+            String name,
+            User user
+    );
+
+    Optional<Category> findByIdAndUser(
+            Long id,
+            User user
+    );
+
+    long countByUser(User user);
+
+}
