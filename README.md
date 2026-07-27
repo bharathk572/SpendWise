@@ -334,20 +334,24 @@ http://localhost:5173
 Configure `src/main/resources/application.properties`
 
 ```properties
-spring.datasource.url=
+# Server Configuration
+server.port=8081
 
-spring.datasource.username=
+# Database Configuration
+spring.datasource.url=jdbc:mysql://localhost:3306/expense_tracker
+spring.datasource.username=your_username
+spring.datasource.password=your_password
 
-spring.datasource.password=
-
-jwt.secret=
+# Hibernate Configuration
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
 ```
 
 ---
 
 ## Frontend
 
-Create a `.env`
+Create a `.env` file inside the frontend directory.
 
 ```env
 VITE_API_URL=http://localhost:8081
