@@ -9,79 +9,118 @@
 ![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white)
 ![JWT](https://img.shields.io/badge/JWT-Authentication-000000?logo=jsonwebtokens)
 
+![GitHub last commit](https://img.shields.io/github/last-commit/bharathk572/SpendWise)
+![GitHub repo size](https://img.shields.io/github/repo-size/bharathk572/SpendWise)
+![GitHub stars](https://img.shields.io/github/stars/bharathk572/SpendWise?style=social)
+
 </p>
 
 <p align="center">
 
-A modern full-stack Expense Tracker built using <b>Spring Boot</b>, <b>React</b>, <b>TypeScript</b>, <b>Tailwind CSS</b>, and <b>MySQL</b>.
+A modern full-stack Expense Tracker built using **Spring Boot**, **React**, **TypeScript**, **Tailwind CSS**, and **MySQL**.
 
-Track expenses, manage categories, visualize spending, and securely manage your finances using JWT Authentication.
+Securely manage expenses, organize categories, and monitor your spending through an intuitive dashboard powered by JWT Authentication.
 
 </p>
+
+---
+
+# 🌐 Live Demo
+
+| Service | URL |
+|----------|-----|
+| Frontend | https://spend-wise-sooty-nine.vercel.app |
+| Backend API | https://spendwise-backend-6fq7.onrender.com |
+| Swagger API | https://spendwise-backend-6fq7.onrender.com/swagger-ui/index.html |
+
+---
+
+# 🚀 Project Status
+
+**Status:** ✅ Completed & Deployed
+
+Current Features
+
+- JWT Authentication
+- Expense CRUD
+- Category CRUD
+- Dashboard Analytics
+- Search
+- Filtering
+- Sorting
+- Pagination
+- Responsive UI
+- Swagger Documentation
+- Cloud Deployment
 
 ---
 
 # 📑 Table of Contents
 
-- [Overview](#-overview)
-- [Features](#-features)
-- [Tech Stack](#-tech-stack)
-- [Project Structure](#-project-structure)
-- [Architecture](#-architecture)
-- [Screenshots](#-screenshots)
-- [API Documentation](#-api-documentation)
-- [Installation](#-installation)
-- [Environment Variables](#-environment-variables)
-- [Future Enhancements](#-future-enhancements)
-- [Author](#-author)
+- Overview
+- Features
+- Tech Stack
+- Deployment
+- Project Structure
+- Architecture
+- Screenshots
+- API Documentation
+- API Endpoints
+- Installation
+- Environment Variables
+- Deployment Architecture
+- Future Enhancements
+- Author
+- License
 
 ---
 
 # 📖 Overview
 
-SpendWise is a full-stack expense tracking application that enables users to securely manage their personal finances through a modern and responsive interface.
+SpendWise is a full-stack expense tracking application that enables users to securely manage their personal finances through a clean and responsive interface.
 
-The application provides:
+The application provides
 
-- 🔐 Secure JWT Authentication
+- 🔐 JWT Authentication
 - 💸 User-specific Expense Management
 - 📂 User-specific Categories
-- 📊 Interactive Dashboard
+- 📊 Dashboard Analytics
 - 🔍 Search & Filtering
-- ↕ Sorting & Pagination
-- 📱 Responsive UI
-- 🌐 RESTful API
+- ↕ Sorting
+- 📄 Pagination
+- 📱 Responsive Design
+- 🌐 RESTful APIs
 
-The backend follows a layered Spring Boot architecture while the frontend follows a reusable component-based React architecture.
+The backend follows a layered Spring Boot architecture while the frontend uses reusable React components and Context API for state management.
 
 ---
 
 # ✨ Features
 
-## 🔐 Authentication
+## Authentication
 
 - User Registration
 - User Login
 - JWT Authentication
-- Password Encryption (BCrypt)
+- BCrypt Password Encryption
 - Protected Routes
 
 ---
 
-## 💸 Expense Management
+## Expense Management
 
 - Add Expense
 - Update Expense
 - Delete Expense
 - Search Expenses
 - Filter by Category
-- Sort by Date
 - Sort by Amount
+- Sort by Date
 - Pagination
 
 ---
 
-## 📂 Category Management
+## Category Management
 
 - Add Category
 - Update Category
@@ -90,24 +129,45 @@ The backend follows a layered Spring Boot architecture while the frontend follow
 
 ---
 
-## 📊 Dashboard
+## Dashboard
 
 - Total Expenses
-- Monthly Expense Summary
-- Category-wise Expense Breakdown
+- Monthly Expenses
+- Transaction Count
+- Category Count
+- Charts
 - Recent Expenses
-- Interactive Charts
 
 ---
 
-## ⚙ Additional Features
+## Additional Features
 
-- Global Exception Handling
 - DTO Pattern
+- Spring Security
+- Global Exception Handling
 - JPA Specifications
 - Axios Interceptors
 - Responsive Design
 - Toast Notifications
+- Swagger Documentation
+
+---
+
+# 📊 Feature Status
+
+| Feature | Status |
+|----------|:------:|
+| JWT Authentication | ✅ |
+| Expense CRUD | ✅ |
+| Category CRUD | ✅ |
+| Dashboard | ✅ |
+| Search | ✅ |
+| Filtering | ✅ |
+| Sorting | ✅ |
+| Pagination | ✅ |
+| Charts | ✅ |
+| Swagger | ✅ |
+| Deployment | ✅ |
 
 ---
 
@@ -119,8 +179,8 @@ The backend follows a layered Spring Boot architecture while the frontend follow
 - TypeScript
 - Vite
 - Tailwind CSS
-- React Router
 - Axios
+- React Router
 - React Hook Form
 - React Hot Toast
 - Lucide React
@@ -146,13 +206,13 @@ The backend follows a layered Spring Boot architecture while the frontend follow
 
 ---
 
-## Development Tools
+## Deployment
 
-- IntelliJ IDEA
-- VS Code
-- Postman
-- Git
-- GitHub
+| Service | Platform |
+|----------|----------|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | Railway |
 
 ---
 
@@ -193,13 +253,15 @@ SpendWise
 │   ├── add-expense.png
 │   └── swagger.png
 │
+├── backend
+├── frontend
 ├── README.md
-└── .gitignore
+└── LICENSE
 ```
 
 ---
 
-# 🏗 Architecture
+# 🏗 Application Architecture
 
 ```text
                     React + TypeScript
@@ -225,45 +287,65 @@ SpendWise
 
 ---
 
+# ☁ Deployment Architecture
+
+```text
+               Vercel
+                  │
+                  ▼
+         React + TypeScript
+                  │
+             HTTPS REST API
+                  │
+                  ▼
+               Render
+          Spring Boot API
+                  │
+                  ▼
+             Railway MySQL
+```
+
+---
+
 # 📸 Screenshots
 
-## 🔐 Login
+## Login
 
 ![Login](screenshots/login.png)
 
 ---
 
-## 📝 Register
+## Register
 
 ![Register](screenshots/register.png)
 
 ---
 
-## 📊 Dashboard
+## Dashboard
 
 ![Dashboard](screenshots/dashboard.png)
 
 ---
 
-## 💸 Expenses
+## Expenses
 
 ![Expenses](screenshots/expenses.png)
 
 ---
 
-## 📂 Categories
+## Categories
 
 ![Categories](screenshots/categories.png)
 
 ---
 
-## ➕ Add Expense
+## Add Expense
 
 ![Add Expense](screenshots/add-expense.png)
 
 ---
 
-## 📚 Swagger API
+## Swagger
 
 ![Swagger](screenshots/swagger.png)
 
@@ -271,11 +353,50 @@ SpendWise
 
 # 📚 API Documentation
 
-Swagger UI is available after starting the backend.
+### Local
 
 ```
 http://localhost:8081/swagger-ui/index.html
 ```
+
+### Production
+
+```
+https://spendwise-backend-6fq7.onrender.com/swagger-ui/index.html
+```
+
+---
+
+# 📡 API Endpoints
+
+## Authentication
+
+| Method | Endpoint |
+|----------|----------|
+| POST | /auth/register |
+| POST | /auth/login |
+
+---
+
+## Expenses
+
+| Method | Endpoint |
+|----------|----------|
+| GET | /expenses |
+| POST | /expenses |
+| PUT | /expenses/{id} |
+| DELETE | /expenses/{id} |
+
+---
+
+## Categories
+
+| Method | Endpoint |
+|----------|----------|
+| GET | /categories |
+| POST | /categories |
+| PUT | /categories/{id} |
+| DELETE | /categories/{id} |
 
 ---
 
@@ -301,7 +422,7 @@ mvn clean install
 mvn spring-boot:run
 ```
 
-Backend runs at
+Runs at
 
 ```
 http://localhost:8081
@@ -319,7 +440,7 @@ npm install
 npm run dev
 ```
 
-Frontend runs at
+Runs at
 
 ```
 http://localhost:5173
@@ -331,27 +452,16 @@ http://localhost:5173
 
 ## Backend
 
-Configure `src/main/resources/application.properties`
-
 ```properties
-# Server Configuration
-server.port=8081
-
-# Database Configuration
-spring.datasource.url=jdbc:mysql://localhost:3306/expense_tracker
-spring.datasource.username=your_username
-spring.datasource.password=your_password
-
-# Hibernate Configuration
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
+SPRING_DATASOURCE_URL=jdbc:mysql://localhost:3306/expense_tracker
+SPRING_DATASOURCE_USERNAME=your_username
+SPRING_DATASOURCE_PASSWORD=your_password
+JWT_SECRET=your_secret_key
 ```
 
 ---
 
 ## Frontend
-
-Create a `.env` file inside the frontend directory.
 
 ```env
 VITE_API_URL=http://localhost:8081
@@ -361,14 +471,15 @@ VITE_API_URL=http://localhost:8081
 
 # 🚀 Future Enhancements
 
-- Export Expenses to CSV
-- Export Expenses to PDF
 - Budget Planning
-- Dark Mode
+- Export to CSV
+- Export to PDF
 - Email Reports
 - Profile Management
 - Multi-Currency Support
+- Dark Mode
 - Mobile Application
+- Monthly Spending Insights
 
 ---
 
@@ -376,7 +487,7 @@ VITE_API_URL=http://localhost:8081
 
 **Bharath K**
 
-Computer Science and Engineering Student
+Computer Science and Engineering
 
 SSN College of Engineering
 
@@ -386,4 +497,12 @@ https://github.com/bharathk572
 
 ---
 
-## ⭐ If you found this project useful, consider giving it a star!
+# 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+# ⭐ Support
+
+If you found this project helpful, consider giving it a ⭐ on GitHub.
