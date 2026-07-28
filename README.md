@@ -82,23 +82,23 @@ Securely manage expenses, organize categories, and monitor spending through a cl
 
 ---
 
-# 🚀 Project Status
+# Project Status
 
-**Status:** ✅ Completed & Deployed
+**Status:** Completed and Deployed
 
 ### Current Features
 
-- ✅ JWT Authentication
-- ✅ Expense Management (CRUD)
-- ✅ Category Management (CRUD)
-- ✅ Dashboard Overview
-- ✅ Search Expenses
-- ✅ Filtering
-- ✅ Sorting
-- ✅ Pagination
-- ✅ Responsive Design
-- ✅ Swagger API Documentation
-- ✅ Cloud Deployment
+- JWT Authentication
+- Expense Management (CRUD)
+- Category Management (CRUD)
+- Dashboard Overview
+- Search Expenses
+- Filtering
+- Sorting
+- Pagination
+- Responsive Design
+- Swagger API Documentation
+- Cloud Deployment
 
 ---
 
@@ -120,7 +120,7 @@ Securely manage expenses, organize categories, and monitor spending through a cl
 
 ---
 
-# 📖 Overview
+# Overview
 
 SpendWise is a full-stack personal expense management system designed to help users efficiently track and manage their daily financial transactions.
 
@@ -143,9 +143,9 @@ The project follows a modern client-server architecture where the frontend commu
 
 ---
 
-# ✨ Features
+# Features
 
-## 🔐 Authentication
+## Authentication
 
 - User Registration
 - User Login
@@ -156,7 +156,7 @@ The project follows a modern client-server architecture where the frontend commu
 
 ---
 
-## 💸 Expense Management
+## Expense Management
 
 - Add Expense
 - Update Expense
@@ -170,7 +170,7 @@ The project follows a modern client-server architecture where the frontend commu
 
 ---
 
-## 📂 Category Management
+## Category Management
 
 - Create Categories
 - Update Categories
@@ -179,7 +179,7 @@ The project follows a modern client-server architecture where the frontend commu
 
 ---
 
-## 📊 Dashboard
+## Dashboard
 
 - Total Expenses
 - Monthly Expenses
@@ -189,7 +189,7 @@ The project follows a modern client-server architecture where the frontend commu
 
 ---
 
-## ⚙ Additional Features
+## Additional Features
 
 - DTO Pattern
 - Spring Security
@@ -203,23 +203,23 @@ The project follows a modern client-server architecture where the frontend commu
 
 ---
 
-# 📊 Feature Status
+# Feature Status
 
 | Feature | Status |
 |----------|:------:|
-| JWT Authentication | ✅ |
-| Expense CRUD | ✅ |
-| Category CRUD | ✅ |
-| Dashboard Overview | ✅ |
-| Search | ✅ |
-| Filtering | ✅ |
-| Sorting | ✅ |
-| Pagination | ✅ |
-| Swagger Documentation | ✅ |
-| Cloud Deployment | ✅ |
+| JWT Authentication | |
+| Expense CRUD | |
+| Category CRUD | |
+| Dashboard Overview | |
+| Search | |
+| Filtering | |
+| Sorting | |
+| Pagination | |
+| Swagger Documentation | |
+| Cloud Deployment | |
 
 ---
-# 🛠 Tech Stack
+# Tech Stack
 
 ## Frontend
 
@@ -269,7 +269,7 @@ The project follows a modern client-server architecture where the frontend commu
 
 ---
 
-# 📁 Project Structure
+# Project Structure
 
 ```text
 SpendWise
@@ -317,7 +317,7 @@ SpendWise
 
 ---
 
-# 🏗 Application Architecture
+# Architecture
 
 ```text
                         User
@@ -352,7 +352,7 @@ SpendWise
 
 ---
 
-# 🔐 Authentication Flow
+# Authentication Flow
 
 ```text
 User Login
@@ -384,7 +384,7 @@ Protected API Access
 
 ---
 
-# ☁ Deployment Architecture
+# Deployment Architecture
 
 ```text
                 Browser
@@ -405,7 +405,7 @@ Protected API Access
 
 ---
 
-# 🔄 Request Flow
+# Request Flow
 
 ```text
 User Action
@@ -469,7 +469,7 @@ React UI Update
 | types | TypeScript Models |
 
 ---
-# 📚 API Documentation
+# API Documentation
 
 SpendWise exposes RESTful APIs secured using JWT Authentication.
 
@@ -497,9 +497,9 @@ https://spendwise-backend-6fq7.onrender.com/swagger-ui/index.html
 
 ---
 
-# 📡 REST API Endpoints
+# REST API Endpoints
 
-## 🔐 Authentication
+## Authentication
 
 | Method | Endpoint | Description |
 |----------|----------|-------------|
@@ -508,7 +508,7 @@ https://spendwise-backend-6fq7.onrender.com/swagger-ui/index.html
 
 ---
 
-## 💸 Expenses
+## Expenses
 
 | Method | Endpoint | Description |
 |----------|----------|-------------|
@@ -520,7 +520,7 @@ https://spendwise-backend-6fq7.onrender.com/swagger-ui/index.html
 
 ---
 
-## 📂 Categories
+## Categories
 
 | Method | Endpoint | Description |
 |----------|----------|-------------|
@@ -561,7 +561,7 @@ JSON Response
 
 ---
 
-# ⚙ Getting Started
+# Getting Started
 
 ## Prerequisites
 
@@ -642,7 +642,7 @@ http://localhost:5173
 
 ---
 
-# 🔑 Environment Variables
+# Environment Variables
 
 ## Backend
 
@@ -670,7 +670,7 @@ VITE_API_URL=http://localhost:8081
 
 ---
 
-# 🗄 Database Schema
+# Database Schema
 
 The application stores data using a relational MySQL database.
 
@@ -695,7 +695,7 @@ Each user owns their own expenses and categories.
 
 ---
 
-# 🔒 Security
+# Security
 
 SpendWise uses Spring Security with JWT Authentication.
 
@@ -710,7 +710,7 @@ Security features include:
 
 ---
 
-# 🧪 Testing the APIs
+# Testing APIs
 
 You can test all endpoints using:
 
@@ -741,7 +741,7 @@ Successful response:
 
 ---
 
-# 🚀 Deployment
+# Deployment
 
 ## Frontend
 
@@ -798,25 +798,25 @@ Railway MySQL
 The backend connects to the hosted MySQL database using environment variables configured on Render.
 
 ---
-# 🛣 Roadmap
+# Roadmap
 
 The following features are planned for future releases.
 
 | Feature | Status |
 |----------|:------:|
-| Budget Planning | ⏳ Planned |
-| Monthly Spending Insights | ⏳ Planned |
-| Export to CSV | ⏳ Planned |
-| Export to PDF | ⏳ Planned |
-| Email Reports | ⏳ Planned |
-| User Profile Management | ⏳ Planned |
-| Recurring Expenses | ⏳ Planned |
-| Multi-Currency Support | ⏳ Planned |
-| Mobile Application | ⏳ Planned |
+| Budget Planning | Planned |
+| Monthly Spending Insights | Planned |
+| Export to CSV | Planned |
+| Export to PDF | Planned |
+| Email Reports | Planned |
+| User Profile Management | Planned |
+| Recurring Expenses | Planned |
+| Multi-Currency Support | Planned |
+| Mobile Application | Planned |
 
 ---
 
-# 💡 Possible Improvements
+# Future Improvements
 
 Some enhancements that could be added in future versions:
 
@@ -833,7 +833,7 @@ Some enhancements that could be added in future versions:
 
 ---
 
-# 🤝 Contributing
+# Contributing
 
 Contributions are welcome.
 
@@ -862,7 +862,7 @@ git push origin feature/your-feature
 
 ---
 
-# 📈 Project Highlights
+# Project Highlights
 
 - Full-stack application built from scratch
 - Secure JWT Authentication
@@ -877,7 +877,7 @@ git push origin feature/your-feature
 
 ---
 
-# 🎯 Learning Outcomes
+# Learning Outcomes
 
 This project demonstrates practical experience with:
 
@@ -920,7 +920,7 @@ This project demonstrates practical experience with:
 
 ---
 
-# 📊 Repository Statistics
+# Project Summary
 
 ```
 Frontend      React + TypeScript + Tailwind CSS
@@ -942,7 +942,7 @@ Documentation Swagger
 
 ---
 
-# 👨‍💻 Author
+# Author
 
 ## Bharath K
 
@@ -953,11 +953,9 @@ SSN College of Engineering
 ### GitHub
 
 https://github.com/bharathk572
-
-
 ---
 
-# 📄 License
+# License
 
 This project is licensed under the MIT License.
 
@@ -965,7 +963,7 @@ See the **LICENSE** file for more information.
 
 ---
 
-# ⭐ Show Your Support
+# Support
 
 If you found this project useful:
 
