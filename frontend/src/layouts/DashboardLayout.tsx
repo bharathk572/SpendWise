@@ -6,23 +6,21 @@ type Props = {
 };
 
 function DashboardLayout({ children }: Props) {
-
     return (
+        <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-black">
 
-        <div className="min-h-screen bg-gray-100">
+            <div className="origin-top scale-[0.95]">
 
-            <Navbar />
+                <Navbar />
 
-            <main className="max-w-7xl mx-auto px-6 py-8">
+                <main className="max-w-[1600px] mx-auto px-6 py-10">
+                    {children}
+                </main>
 
-                {children}
-
-            </main>
+            </div>
 
         </div>
-
     );
-
 }
 
 export default DashboardLayout;
