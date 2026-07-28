@@ -7,23 +7,15 @@ import type { Category } from "../types/Category";
 import type { ExpenseRequest } from "../types/Expense";
 
 interface ExpenseFormProps {
-
     initialData?: ExpenseRequest;
-
     onSubmit: (expense: ExpenseRequest) => Promise<void>;
-
     onCancel?: () => void;
-
 }
 
 function ExpenseForm({
-
     initialData,
-
     onSubmit,
-
-    onCancel
-
+    onCancel,
 }: ExpenseFormProps) {
 
     const [categories, setCategories] = useState<Category[]>([]);
@@ -80,7 +72,6 @@ function ExpenseForm({
         if (!title.trim()) {
 
             toast.error("Title is required");
-
             return;
 
         }
@@ -88,7 +79,6 @@ function ExpenseForm({
         if (amount === "" || amount <= 0) {
 
             toast.error("Amount must be greater than zero");
-
             return;
 
         }
@@ -96,7 +86,6 @@ function ExpenseForm({
         if (!expenseDate) {
 
             toast.error("Expense date is required");
-
             return;
 
         }
@@ -104,7 +93,6 @@ function ExpenseForm({
         if (categoryId === 0) {
 
             toast.error("Please select a category");
-
             return;
 
         }
@@ -121,7 +109,7 @@ function ExpenseForm({
 
                 description,
 
-                categoryId
+                categoryId,
 
             });
 
@@ -137,90 +125,232 @@ function ExpenseForm({
 
         <form
             onSubmit={handleSubmit}
-            className="space-y-4 bg-white p-6 rounded-lg shadow"
+            className="
+                rounded-3xl
+                border
+                border-slate-800
+                bg-slate-900/70
+                backdrop-blur-xl
+                p-8
+                shadow-2xl
+                space-y-6
+            "
         >
 
-            <input
-                className="border p-2 rounded w-full"
-                placeholder="Title"
-                value={title}
-                onChange={(e) =>
-                    setTitle(e.target.value)
-                }
-            />
+            <div>
 
-            <input
-                type="number"
-                min="0"
-                step="0.01"
-                className="border p-2 rounded w-full"
-                placeholder="Amount"
-                value={amount}
-                onChange={(e) => {
+                <label className="block mb-2 text-sm font-medium text-slate-300">
+                    Title
+                </label>
 
-                    const value = e.target.value;
+                <input
+                    type="text"
+                    placeholder="Enter expense title"
+                    value={title}
+                    onChange={(e) =>
+                        setTitle(e.target.value)
+                    }
+                    className="
+                        w-full
+                        rounded-xl
+                        border
+                        border-slate-700
+                        bg-slate-800
+                        px-4
+                        py-3
+                        text-white
+                        placeholder-slate-400
+                        outline-none
+                        transition
+                        focus:border-blue-500
+                        focus:ring-2
+                        focus:ring-blue-500/20
+                    "
+                />
 
-                    setAmount(
-                        value === ""
-                            ? ""
-                            : Number(value)
-                    );
+            </div>
 
-                }}
-            />
+            <div className="grid md:grid-cols-2 gap-6">
 
-            <input
+                <div>
 
-            type="date"
-            className="border p-2 rounded w-full"
-            value={expenseDate}
-            max={new Date().toISOString().split("T")[0]}
-            onChange={(e) =>
-            setExpenseDate(e.target.value)
-             }
-/>
+                    <label className="block mb-2 text-sm font-medium text-slate-300">
+                        Amount
+                    </label>
 
-            <textarea
-                className="border p-2 rounded w-full"
-                placeholder="Description"
-                value={description}
-                onChange={(e) =>
-                    setDescription(e.target.value)
-                }
-            />
+                    <input
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        placeholder="0.00"
+                        value={amount}
+                        onChange={(e) => {
 
-            <select
-                className="border p-2 rounded w-full"
-                value={categoryId}
-                onChange={(e) =>
-                    setCategoryId(Number(e.target.value))
-                }
-            >
+                            const value = e.target.value;
 
-                <option value={0}>
-                    Select Category
-                </option>
+                            setAmount(
+                                value === ""
+                                    ? ""
+                                    : Number(value)
+                            );
 
-                {categories.map(category => (
+                        }}
+                        className="
+                            w-full
+                            rounded-xl
+                            border
+                            border-slate-700
+                            bg-slate-800
+                            px-4
+                            py-3
+                            text-white
+                            placeholder-slate-400
+                            outline-none
+                            transition
+                            focus:border-blue-500
+                            focus:ring-2
+                            focus:ring-blue-500/20
+                        "
+                    />
 
-                    <option
-                        key={category.id}
-                        value={category.id}
-                    >
-                        {category.name}
+                </div>
+
+                <div>
+
+                    <label className="block mb-2 text-sm font-medium text-slate-300">
+                        Expense Date
+                    </label>
+
+                    <input
+                        type="date"
+                        value={expenseDate}
+                        max={new Date().toISOString().split("T")[0]}
+                        onChange={(e) =>
+                            setExpenseDate(e.target.value)
+                        }
+                        className="
+                            w-full
+                            rounded-xl
+                            border
+                            border-slate-700
+                            bg-slate-800
+                            px-4
+                            py-3
+                            text-white
+                            outline-none
+                            transition
+                            focus:border-blue-500
+                            focus:ring-2
+                            focus:ring-blue-500/20
+                        "
+                    />
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <label className="block mb-2 text-sm font-medium text-slate-300">
+                    Category
+                </label>
+
+                <select
+                    value={categoryId}
+                    onChange={(e) =>
+                        setCategoryId(Number(e.target.value))
+                    }
+                    className="
+                        w-full
+                        rounded-xl
+                        border
+                        border-slate-700
+                        bg-slate-800
+                        px-4
+                        py-3
+                        text-white
+                        outline-none
+                        transition
+                        focus:border-blue-500
+                        focus:ring-2
+                        focus:ring-blue-500/20
+                    "
+                >
+
+                    <option value={0}>
+                        Select Category
                     </option>
 
-                ))}
+                    {categories.map((category) => (
 
-            </select>
+                        <option
+                            key={category.id}
+                            value={category.id}
+                        >
+                            {category.name}
+                        </option>
 
-            <div className="flex gap-3">
+                    ))}
+
+                </select>
+
+            </div>
+
+            <div>
+
+                <label className="block mb-2 text-sm font-medium text-slate-300">
+                    Description
+                </label>
+
+                <textarea
+                    rows={4}
+                    placeholder="Write a short description..."
+                    value={description}
+                    onChange={(e) =>
+                        setDescription(e.target.value)
+                    }
+                    className="
+                        w-full
+                        rounded-xl
+                        border
+                        border-slate-700
+                        bg-slate-800
+                        px-4
+                        py-3
+                        text-white
+                        placeholder-slate-400
+                        outline-none
+                        resize-none
+                        transition
+                        focus:border-blue-500
+                        focus:ring-2
+                        focus:ring-blue-500/20
+                    "
+                />
+
+            </div>
+
+            <div className="flex flex-wrap gap-4 pt-2">
 
                 <button
                     type="submit"
-                    className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded"
+                    className="
+                        rounded-xl
+                        bg-gradient-to-r
+                        from-blue-600
+                        to-indigo-600
+                        px-8
+                        py-3
+                        font-semibold
+                        text-white
+                        transition-all
+                        duration-300
+                        hover:scale-105
+                    "
                 >
-                    {initialData ? "Update" : "Save"}
+                    {initialData
+                        ? "Update Expense"
+                        : "Save Expense"}
                 </button>
 
                 {onCancel && (
@@ -228,7 +358,19 @@ function ExpenseForm({
                     <button
                         type="button"
                         onClick={onCancel}
-                        className="bg-gray-500 hover:bg-gray-600 text-white px-5 py-2 rounded"
+                        className="
+                            rounded-xl
+                            border
+                            border-slate-700
+                            bg-slate-800
+                            px-8
+                            py-3
+                            font-semibold
+                            text-white
+                            transition-all
+                            duration-300
+                            hover:bg-slate-700
+                        "
                     >
                         Cancel
                     </button>

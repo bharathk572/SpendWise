@@ -4,6 +4,7 @@ import {
     X,
     Wallet,
     CircleUserRound,
+    LogOut,
 } from "lucide-react";
 import { useState } from "react";
 import useAuth from "../hooks/useAuth";
@@ -11,14 +12,12 @@ import useAuth from "../hooks/useAuth";
 function Navbar() {
 
     const navigate = useNavigate();
-
     const { logout } = useAuth();
 
     const [mobileOpen, setMobileOpen] = useState(false);
 
     const fullName =
-        localStorage.getItem("fullName") ??
-        "User";
+        localStorage.getItem("fullName") ?? "User";
 
     const handleLogout = () => {
 
@@ -33,90 +32,117 @@ function Navbar() {
 
     };
 
-    const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-        `transition-colors ${
+    const navClass = ({ isActive }: { isActive: boolean }) =>
+        `px-4 py-2 rounded-xl transition-all duration-300 font-medium ${
             isActive
-                ? "text-blue-600 font-semibold"
-                : "text-gray-700 hover:text-blue-600"
+                ? "bg-blue-600 text-white"
+                : "text-slate-300 hover:bg-slate-800 hover:text-white"
         }`;
 
     return (
 
-        <nav className="bg-white shadow sticky top-0 z-50">
+        <nav className="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/85 border-b border-slate-800">
 
-            <div className="max-w-7xl mx-auto px-6">
+            <div className="max-w-[1685px] mx-auto px-6">
 
-                <div className="flex items-center justify-between h-16">
+                <div className="flex h-16 items-center justify-between">
 
                     <Link
                         to="/dashboard"
-                        className="flex items-center gap-2"
+                        className="flex items-center gap-3"
                     >
 
-                        <Wallet
-                            size={28}
-                            className="text-blue-600"
-                        />
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600">
 
-                        <span className="text-2xl font-bold text-blue-600">
-                            SpendWise
-                        </span>
+                            <Wallet className="text-white" size={22} />
+
+                        </div>
+
+                        <div>
+
+                            <h1 className="text-xl font-bold text-white">
+
+                                SpendWise
+
+                            </h1>
+
+                            <p className="text-xs text-slate-400">
+
+                                Expense Manager
+
+                            </p>
+
+                        </div>
 
                     </Link>
 
-                    <div className="hidden md:flex items-center gap-8">
+                    <div className="hidden md:flex items-center gap-3">
 
                         <NavLink
                             to="/dashboard"
-                            className={navLinkClass}
+                            className={navClass}
                         >
-                            Dashboard
+                            Overview
                         </NavLink>
 
                         <NavLink
                             to="/expenses"
-                            className={navLinkClass}
+                            className={navClass}
                         >
                             Expenses
                         </NavLink>
 
                         <NavLink
                             to="/categories"
-                            className={navLinkClass}
+                            className={navClass}
                         >
                             Categories
                         </NavLink>
 
                     </div>
 
-                    <div className="hidden md:flex items-center gap-5">
+                    <div className="hidden md:flex items-center gap-4">
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-3 rounded-2xl border border-slate-800 bg-slate-900 px-4 py-2">
 
                             <CircleUserRound
-                                size={20}
-                                className="text-gray-600"
+                                size={22}
+                                className="text-blue-400"
                             />
 
-                            <span className="text-sm font-medium text-gray-700">
+                            <div>
 
-                                {fullName}
+                                <p className="text-sm font-semibold text-white">
 
-                            </span>
+                                    {fullName}
+
+                                </p>
+
+                                <p className="text-xs text-slate-400">
+
+                                    Welcome Back
+
+                                </p>
+
+                            </div>
 
                         </div>
 
                         <button
                             onClick={handleLogout}
-                            className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition"
+                            className="flex items-center gap-2 rounded-xl bg-red-500 px-4 py-2 font-medium text-white transition hover:bg-red-600"
                         >
+
+                            <LogOut size={18} />
+
                             Logout
+
                         </button>
 
                     </div>
 
                     <button
-                        className="md:hidden"
+                        className="text-white md:hidden"
                         onClick={() =>
                             setMobileOpen(!mobileOpen)
                         }
@@ -132,21 +158,21 @@ function Navbar() {
 
                 {mobileOpen && (
 
-                    <div className="md:hidden border-t py-4 flex flex-col gap-4">
+                    <div className="md:hidden space-y-3 border-t border-slate-800 py-4">
 
                         <NavLink
                             to="/dashboard"
-                            className={navLinkClass}
+                            className={navClass}
                             onClick={() =>
                                 setMobileOpen(false)
                             }
                         >
-                            Dashboard
+                            Overview
                         </NavLink>
 
                         <NavLink
                             to="/expenses"
-                            className={navLinkClass}
+                            className={navClass}
                             onClick={() =>
                                 setMobileOpen(false)
                             }
@@ -156,7 +182,7 @@ function Navbar() {
 
                         <NavLink
                             to="/categories"
-                            className={navLinkClass}
+                            className={navClass}
                             onClick={() =>
                                 setMobileOpen(false)
                             }
@@ -164,31 +190,16 @@ function Navbar() {
                             Categories
                         </NavLink>
 
-                        <div className="border-t pt-4">
+                        <button
+                            onClick={handleLogout}
+                            className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-500 py-3 font-medium text-white"
+                        >
 
-                            <div className="flex items-center gap-2 mb-3">
+                            <LogOut size={18} />
 
-                                <CircleUserRound
-                                    size={20}
-                                    className="text-gray-600"
-                                />
+                            Logout
 
-                                <span className="text-sm font-medium text-gray-700">
-
-                                    {fullName}
-
-                                </span>
-
-                            </div>
-
-                            <button
-                                onClick={handleLogout}
-                                className="w-full bg-red-500 hover:bg-red-600 text-white py-2 rounded-lg transition"
-                            >
-                                Logout
-                            </button>
-
-                        </div>
+                        </button>
 
                     </div>
 

@@ -6,7 +6,6 @@ import DashboardCard from "../components/DashboardCard";
 import LoadingSpinner from "../components/LoadingSpinner";
 import dashboardService from "../services/dashboardService";
 
-
 import type { Dashboard as DashboardType } from "../types/Dashboard";
 
 import {
@@ -90,23 +89,23 @@ function Dashboard() {
 
             <DashboardLayout>
 
-                <div className="bg-white rounded-xl shadow-lg p-10 text-center">
+                <div className="mx-auto max-w-lg rounded-3xl border border-slate-800 bg-slate-900/80 p-10 text-center shadow-2xl">
 
-                    <div className="text-6xl mb-4">
+                    <div className="mb-4 text-6xl">
                         ⚠️
                     </div>
 
-                    <h2 className="text-2xl font-semibold">
-                        Unable to load dashboard
+                    <h2 className="text-3xl font-bold text-white">
+                        Something went wrong
                     </h2>
 
-                    <p className="text-gray-500 mt-3">
-                        Something went wrong while loading your dashboard.
+                    <p className="mt-3 text-slate-400">
+                        We couldn't load your financial overview.
                     </p>
 
                     <button
                         onClick={loadDashboard}
-                        className="mt-6 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition-colors"
+                        className="mt-8 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-3 font-semibold text-white transition duration-300 hover:scale-105"
                     >
                         Retry
                     </button>
@@ -125,18 +124,18 @@ function Dashboard() {
 
             <DashboardLayout>
 
-                <div className="bg-white rounded-xl shadow-lg p-10 text-center">
+                <div className="mx-auto max-w-lg rounded-3xl border border-slate-800 bg-slate-900/80 p-10 text-center shadow-2xl">
 
-                    <div className="text-6xl mb-4">
+                    <div className="mb-4 text-6xl">
                         📊
                     </div>
 
-                    <h2 className="text-2xl font-semibold">
-                        No Dashboard Data
+                    <h2 className="text-3xl font-bold text-white">
+                        No Data Available
                     </h2>
 
-                    <p className="text-gray-500 mt-3">
-                        No expense information is available yet.
+                    <p className="mt-3 text-slate-400">
+                        Start adding expenses to see your financial overview.
                     </p>
 
                 </div>
@@ -151,28 +150,36 @@ function Dashboard() {
 
         <DashboardLayout>
 
-            <div className="mb-8">
+            <section className="mb-10">
 
-                <h1 className="text-3xl font-bold">
-                    Dashboard
+                <span className="inline-flex items-center rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1 text-sm font-medium text-blue-300">
+                    💰 SpendWise
+                </span>
+
+                <h1 className="mt-5 text-4xl font-bold tracking-tight text-white">
+
+                    Welcome back
+                    {fullName ? `, ${fullName}` : ""} 👋
+
                 </h1>
 
-                <p className="text-gray-500 mt-2">
-                    Welcome back
-                    {fullName ? `, ${fullName}` : ""}! Here's a quick overview of your expenses.
+                <p className="mt-3 max-w-2xl text-lg text-slate-400">
+
+                    Here's your financial overview for today.
+
                 </p>
 
-            </div>
+            </section>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+            <section className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
 
                 <DashboardCard
-                    title="Total Expense"
+                    title="Total Expenses"
                     value={currencyFormatter.format(
                         dashboard.totalExpense
                     )}
                     icon={Wallet}
-                    color="bg-blue-600"
+                    color="from-blue-600 to-indigo-600"
                 />
 
                 <DashboardCard
@@ -181,24 +188,24 @@ function Dashboard() {
                         dashboard.monthlyExpense
                     )}
                     icon={Calendar}
-                    color="bg-green-600"
+                    color="from-emerald-500 to-green-600"
                 />
 
                 <DashboardCard
                     title="Transactions"
                     value={dashboard.totalTransactions}
                     icon={Receipt}
-                    color="bg-orange-500"
+                    color="from-orange-500 to-amber-500"
                 />
 
                 <DashboardCard
                     title="Categories"
                     value={dashboard.totalCategories}
                     icon={FolderOpen}
-                    color="bg-purple-600"
+                    color="from-violet-500 to-purple-600"
                 />
 
-            </div>
+            </section>
 
         </DashboardLayout>
 

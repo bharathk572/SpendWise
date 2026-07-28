@@ -1,75 +1,91 @@
 import type { LucideIcon } from "lucide-react";
 
 interface DashboardCardProps {
-
     title: string;
-
     value: string | number;
-
     icon: LucideIcon;
-
     color: string;
-
 }
 
-export default function DashboardCard({
-
+function DashboardCard({
     title,
-
     value,
-
     icon: Icon,
-
-    color
-
+    color,
 }: DashboardCardProps) {
-
     return (
-
         <div
             className="
-                bg-white
-                rounded-xl
-                shadow-md
-                hover:shadow-xl
+                group
+                relative
+                overflow-hidden
+                rounded-3xl
+                border
+                border-slate-800
+                bg-slate-900/80
+                backdrop-blur-xl
+                p-6
+                shadow-xl
                 transition-all
                 duration-300
-                p-6
-                flex
-                justify-between
-                items-center
+                hover:-translate-y-1
+                hover:border-blue-500/30
+                hover:shadow-2xl
             "
         >
+            <div className="flex items-start justify-between">
 
-            <div>
+                <div>
 
-                <p className="text-gray-500 text-sm">
+                    <p className="text-sm font-medium text-slate-400 uppercase tracking-wide">
+                        {title}
+                    </p>
 
-                    {title}
+                    <h2 className="mt-4 text-3xl font-bold text-white break-words">
+                        {value}
+                    </h2>
 
-                </p>
+                </div>
 
-                <h2 className="text-3xl font-bold mt-2">
-
-                    {value}
-
-                </h2>
+                <div
+                    className={`
+                        flex
+                        h-14
+                        w-14
+                        items-center
+                        justify-center
+                        rounded-2xl
+                        bg-gradient-to-r
+                        ${color}
+                        shadow-lg
+                    `}
+                >
+                    <Icon
+                        size={28}
+                        className="text-white"
+                    />
+                </div>
 
             </div>
 
             <div
-                className={`p-4 rounded-full ${color}`}
-            >
-
-                <Icon
-                    className="text-white"
-                    size={28}
-                />
-
-            </div>
-
+                className="
+                    absolute
+                    inset-x-0
+                    bottom-0
+                    h-1
+                    bg-gradient-to-r
+                    opacity-0
+                    transition-opacity
+                    duration-300
+                    group-hover:opacity-100
+                    from-blue-500
+                    via-indigo-500
+                    to-purple-500
+                "
+            />
         </div>
-
     );
-
 }
+
+export default DashboardCard;

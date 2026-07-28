@@ -127,8 +127,7 @@ function Expenses() {
         }
 
     };
-
-    const searchExpenses = async (
+        const searchExpenses = async (
         page = 0
     ) => {
 
@@ -314,8 +313,7 @@ function Expenses() {
         }
 
     };
-
-    const editExpense = (
+        const editExpense = (
         expense: Expense
     ) => {
 
@@ -387,45 +385,71 @@ function Expenses() {
 
         <DashboardLayout>
 
-            <div className="flex justify-between items-center mb-8">
+            <section className="mb-10">
 
-                <h1 className="text-3xl font-bold">
-                    Expenses
-                </h1>
+                <span className="inline-flex items-center rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1 text-sm font-medium text-blue-300">
+                    💳 Expense Manager
+                </span>
 
-                <button
-                    onClick={() => {
+                <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
 
-                        setEditingExpense(null);
+                    <div>
 
-                        setEditingId(null);
+                        <h1 className="text-4xl font-bold tracking-tight text-white">
+                            Track Your Spending
+                        </h1>
 
-                        setShowForm(true);
+                        <p className="mt-2 text-slate-400">
+                            Organize, search and manage all your expenses in one place.
+                        </p>
 
-                    }}
-                    className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg transition-colors"
-                >
-                    Add Expense
-                </button>
+                    </div>
 
-            </div>
+                    <button
+                        onClick={() => {
 
-            <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
+                            setEditingExpense(null);
+                            setEditingId(null);
+                            setShowForm(true);
 
-                <h2 className="text-xl font-semibold mb-5">
+                        }}
+                        className="
+                            rounded-xl
+                            bg-gradient-to-r
+                            from-blue-600
+                            to-indigo-600
+                            px-6
+                            py-3
+                            font-semibold
+                            text-white
+                            transition
+                            duration-300
+                            hover:scale-105
+                        "
+                    >
+                        + Add Expense
+                    </button>
+
+                </div>
+
+            </section>
+
+            <section className="mb-10 rounded-3xl border border-slate-800 bg-slate-900/80 p-10 shadow-xl backdrop-blur-xl">
+
+                <h2 className="mb-6 text-xl font-semibold text-white">
                     Search & Filters
                 </h2>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-4">
 
                     <input
                         type="text"
-                        placeholder="Search Title"
+                        placeholder="Search title..."
                         value={keyword}
                         onChange={(e) =>
                             setKeyword(e.target.value)
                         }
-                        className="border rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                        className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white placeholder-slate-400 outline-none focus:border-blue-500"
                     />
 
                     <select
@@ -433,7 +457,7 @@ function Expenses() {
                         onChange={(e) =>
                             setCategory(e.target.value)
                         }
-                        className="border rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                        className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none focus:border-blue-500"
                     >
 
                         <option value="">
@@ -455,22 +479,22 @@ function Expenses() {
 
                     <input
                         type="number"
-                        placeholder="Min Amount"
+                        placeholder="Minimum Amount"
                         value={minAmount}
                         onChange={(e) =>
                             setMinAmount(e.target.value)
                         }
-                        className="border rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                        className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white placeholder-slate-400 outline-none focus:border-blue-500"
                     />
 
                     <input
                         type="number"
-                        placeholder="Max Amount"
+                        placeholder="Maximum Amount"
                         value={maxAmount}
                         onChange={(e) =>
                             setMaxAmount(e.target.value)
                         }
-                        className="border rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                        className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white placeholder-slate-400 outline-none focus:border-blue-500"
                     />
 
                     <input
@@ -479,7 +503,7 @@ function Expenses() {
                         onChange={(e) =>
                             setStartDate(e.target.value)
                         }
-                        className="border rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                        className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none focus:border-blue-500"
                     />
 
                     <input
@@ -488,7 +512,7 @@ function Expenses() {
                         onChange={(e) =>
                             setEndDate(e.target.value)
                         }
-                        className="border rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                        className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none focus:border-blue-500"
                     />
 
                     <select
@@ -496,21 +520,11 @@ function Expenses() {
                         onChange={(e) =>
                             setSortBy(e.target.value)
                         }
-                        className="border rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                        className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none focus:border-blue-500"
                     >
-
-                        <option value="expenseDate">
-                            Expense Date
-                        </option>
-
-                        <option value="amount">
-                            Amount
-                        </option>
-
-                        <option value="title">
-                            Title
-                        </option>
-
+                        <option value="expenseDate">Expense Date</option>
+                        <option value="amount">Amount</option>
+                        <option value="title">Title</option>
                     </select>
 
                     <select
@@ -518,45 +532,36 @@ function Expenses() {
                         onChange={(e) =>
                             setDirection(e.target.value)
                         }
-                        className="border rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                        className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-white outline-none focus:border-blue-500"
                     >
-
-                        <option value="asc">
-                            Ascending
-                        </option>
-
-                        <option value="desc">
-                            Descending
-                        </option>
-
+                        <option value="asc">Ascending</option>
+                        <option value="desc">Descending</option>
                     </select>
 
                 </div>
 
-                <div className="flex gap-3 mt-6">
+                <div className="mt-6 flex flex-wrap gap-4">
 
                     <button
-                        onClick={() =>
-                            searchExpenses()
-                        }
-                        className="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-lg"
+                        onClick={() => searchExpenses()}
+                        className="rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-3 font-semibold text-white transition hover:scale-105"
                     >
                         Search
                     </button>
 
                     <button
                         onClick={resetFilters}
-                        className="bg-gray-600 hover:bg-gray-700 text-white px-5 py-2 rounded-lg"
+                        className="rounded-xl border border-slate-700 bg-slate-800 px-6 py-3 font-semibold text-white transition hover:bg-slate-700"
                     >
                         Reset
                     </button>
 
                 </div>
-                            </div>
 
-            {showForm && (
+            </section>
+                        {showForm && (
 
-                <div className="mb-8">
+                <div className="mb-8 rounded-3xl border border-slate-800 bg-slate-900/80 p-8 shadow-xl backdrop-blur-xl">
 
                     <ExpenseForm
                         initialData={
@@ -570,9 +575,7 @@ function Expenses() {
                         onCancel={() => {
 
                             setEditingExpense(null);
-
                             setEditingId(null);
-
                             setShowForm(false);
 
                         }}
@@ -588,174 +591,178 @@ function Expenses() {
 
             ) : expenses.length === 0 ? (
 
-                <div className="bg-white rounded-xl shadow-lg p-12 text-center">
+                <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-16 text-center shadow-xl">
 
-                    <div className="text-7xl mb-5">
-
+                    <div className="mb-6 text-7xl">
                         💸
-
                     </div>
 
-                    <h2 className="text-2xl font-semibold text-gray-700">
-
+                    <h2 className="text-3xl font-bold text-white">
                         No Expenses Found
-
                     </h2>
 
-                    <p className="text-gray-500 mt-3">
-
+                    <p className="mt-4 text-slate-400">
                         Start tracking your expenses by clicking
-
-                        <span className="font-semibold">
-
+                        <span className="font-semibold text-blue-400">
                             {" "}Add Expense
-
                         </span>
-
                     </p>
 
                 </div>
 
             ) : (
 
-                <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div className="overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/80 shadow-xl backdrop-blur-xl">
 
-                    <table className="min-w-full">
+                    <div className="overflow-x-auto">
 
-                        <thead className="bg-gray-100 text-gray-700 uppercase text-sm">
+                        <table className="min-w-full">
 
-                            <tr>
+                            <thead className="border-b border-slate-800 bg-slate-950">
 
-                                <th className="px-5 py-4 text-left">
-                                    Title
-                                </th>
+                                <tr>
 
-                                <th className="px-5 py-4 text-left">
-                                    Category
-                                </th>
+                                    <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                        Title
+                                    </th>
 
-                                <th className="px-5 py-4 text-left">
-                                    Amount
-                                </th>
+                                    <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                        Category
+                                    </th>
 
-                                <th className="px-5 py-4 text-left">
-                                    Date
-                                </th>
+                                    <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                        Amount
+                                    </th>
 
-                                <th className="px-5 py-4 text-left">
-                                    Description
-                                </th>
+                                    <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                        Date
+                                    </th>
 
-                                <th className="px-5 py-4 text-center">
-                                    Actions
-                                </th>
+                                    <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                        Description
+                                    </th>
 
-                            </tr>
-
-                        </thead>
-
-                        <tbody>
-
-                            {expenses.map((expense) => (
-
-                                <tr
-                                    key={expense.id}
-                                    className="border-t hover:bg-blue-50 transition-colors"
-                                >
-
-                                    <td className="px-5 py-4 font-medium">
-
-                                        {expense.title}
-
-                                    </td>
-
-                                    <td className="px-5 py-4">
-
-                                        <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm">
-
-                                            {expense.category}
-
-                                        </span>
-
-                                    </td>
-
-                                    <td className="px-5 py-4 font-semibold text-green-600">
-
-                                        ₹ {expense.amount.toLocaleString(
-                                            "en-IN"
-                                        )}
-
-                                    </td>
-
-                                    <td className="px-5 py-4">
-
-                                        {new Date(
-                                            expense.expenseDate
-                                        ).toLocaleDateString(
-                                            "en-IN",
-                                            {
-                                                day: "2-digit",
-                                                month: "short",
-                                                year: "numeric",
-                                            }
-                                        )}
-
-                                    </td>
-
-                                    <td className="px-5 py-4 max-w-xs truncate">
-
-                                        {expense.description || "-"}
-
-                                    </td>
-
-                                    <td className="px-5 py-4">
-
-                                        <div className="flex justify-center gap-2">
-
-                                            <button
-                                                onClick={() =>
-                                                    editExpense(
-                                                        expense
-                                                    )
-                                                }
-                                                className="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg transition"
-                                            >
-
-                                                Edit
-
-                                            </button>
-
-                                            <button
-                                                onClick={() =>
-                                                    deleteExpense(
-                                                        expense.id
-                                                    )
-                                                }
-                                                className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition"
-                                            >
-
-                                                Delete
-
-                                            </button>
-
-                                        </div>
-
-                                    </td>
+                                    <th className="px-6 py-4 text-center text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                        Actions
+                                    </th>
 
                                 </tr>
 
-                            ))}
+                            </thead>
 
-                        </tbody>
+                            <tbody>
 
-                    </table>
+                                {expenses.map((expense) => (
+
+                                    <tr
+                                        key={expense.id}
+                                        className="border-b border-slate-800 transition hover:bg-slate-800/50"
+                                    >
+
+                                        <td className="px-6 py-5 font-semibold text-white">
+                                            {expense.title}
+                                        </td>
+
+                                        <td className="px-6 py-5">
+
+                                            <span className="rounded-full bg-blue-500/20 px-3 py-1 text-sm font-medium text-blue-300">
+                                                {expense.category}
+                                            </span>
+
+                                        </td>
+
+                                        <td className="px-6 py-5 font-bold text-emerald-400">
+                                            ₹ {expense.amount.toLocaleString("en-IN")}
+                                        </td>
+
+                                        <td className="px-6 py-5 text-slate-300">
+
+                                            {new Date(
+                                                expense.expenseDate
+                                            ).toLocaleDateString(
+                                                "en-IN",
+                                                {
+                                                    day: "2-digit",
+                                                    month: "short",
+                                                    year: "numeric",
+                                                }
+                                            )}
+
+                                        </td>
+
+                                        <td className="max-w-xs truncate px-6 py-5 text-slate-400">
+                                            {expense.description || "-"}
+                                        </td>
+
+                                        <td className="px-6 py-5">
+                                            <div className="flex justify-center gap-3">
+                                                                                                <button
+                                                    onClick={() =>
+                                                        editExpense(
+                                                            expense
+                                                        )
+                                                    }
+                                                    className="
+                                                        rounded-xl
+                                                        bg-gradient-to-r
+                                                        from-amber-500
+                                                        to-orange-500
+                                                        px-4
+                                                        py-2
+                                                        font-semibold
+                                                        text-white
+                                                        transition-all
+                                                        duration-300
+                                                        hover:scale-105
+                                                    "
+                                                >
+                                                    Edit
+                                                </button>
+
+                                                <button
+                                                    onClick={() =>
+                                                        deleteExpense(
+                                                            expense.id
+                                                        )
+                                                    }
+                                                    className="
+                                                        rounded-xl
+                                                        bg-gradient-to-r
+                                                        from-red-500
+                                                        to-rose-600
+                                                        px-4
+                                                        py-2
+                                                        font-semibold
+                                                        text-white
+                                                        transition-all
+                                                        duration-300
+                                                        hover:scale-105
+                                                    "
+                                                >
+                                                    Delete
+                                                </button>
+
+                                            </div>
+
+                                        </td>
+
+                                    </tr>
+
+                                ))}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
 
                 </div>
 
             )}
-                        {totalPages > 1 && (
 
-                <div className="flex justify-center items-center gap-2 mt-8 flex-wrap">
+            {totalPages > 1 && (
+
+                <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
 
                     <button
                         disabled={currentPage === 0}
@@ -766,7 +773,20 @@ function Expenses() {
                                 : loadExpenses(currentPage - 1)
 
                         }
-                        className="px-4 py-2 rounded-lg border bg-white hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition"
+                        className="
+                            rounded-xl
+                            border
+                            border-slate-700
+                            bg-slate-900
+                            px-5
+                            py-3
+                            font-medium
+                            text-white
+                            transition
+                            hover:bg-slate-800
+                            disabled:cursor-not-allowed
+                            disabled:opacity-50
+                        "
                     >
                         Previous
                     </button>
@@ -784,10 +804,10 @@ function Expenses() {
                                         : loadExpenses(index)
 
                                 }
-                                className={`w-10 h-10 rounded-lg transition ${
+                                className={`h-11 w-11 rounded-xl font-semibold transition-all ${
                                     currentPage === index
-                                        ? "bg-blue-600 text-white"
-                                        : "bg-white border hover:bg-gray-100"
+                                        ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white"
+                                        : "border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800"
                                 }`}
                             >
                                 {index + 1}
@@ -807,7 +827,20 @@ function Expenses() {
                                 : loadExpenses(currentPage + 1)
 
                         }
-                        className="px-4 py-2 rounded-lg border bg-white hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition"
+                        className="
+                            rounded-xl
+                            border
+                            border-slate-700
+                            bg-slate-900
+                            px-5
+                            py-3
+                            font-medium
+                            text-white
+                            transition
+                            hover:bg-slate-800
+                            disabled:cursor-not-allowed
+                            disabled:opacity-50
+                        "
                     >
                         Next
                     </button>
