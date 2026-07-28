@@ -203,22 +203,6 @@ The project follows a modern client-server architecture where the frontend commu
 
 ---
 
-# Feature Status
-
-| Feature | Status |
-|----------|:------:|
-| JWT Authentication | |
-| Expense CRUD | |
-| Category CRUD | |
-| Dashboard Overview | |
-| Search | |
-| Filtering | |
-| Sorting | |
-| Pagination | |
-| Swagger Documentation | |
-| Cloud Deployment | |
-
----
 # Tech Stack
 
 ## Frontend
