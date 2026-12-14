@@ -40,6 +40,8 @@ Securely manage expenses, organize categories, and monitor spending through a cl
 
 # 📸 Screenshots
 
+The SpendWise screens below use fictional account and expense data.
+
 ## Login
 
 ![Login](screenshots/login.png)
