@@ -4,7 +4,6 @@ import com.bharath.expensetracker.entity.Category;
 import com.bharath.expensetracker.entity.User;
 import com.bharath.expensetracker.exception.CategoryNotFoundException;
 import com.bharath.expensetracker.repository.CategoryRepository;
-import com.bharath.expensetracker.repository.UserRepository;
 import com.bharath.expensetracker.service.CategoryService;
 import com.bharath.expensetracker.util.SecurityUtils;
 import lombok.RequiredArgsConstructor;
@@ -18,12 +17,11 @@ import java.util.List;
 public class CategoryServiceImpl implements CategoryService {
 
     private final CategoryRepository categoryRepository;
-    private final UserRepository userRepository;
 
     @Override
     public Category addCategory(Category category) {
 
-        User user = SecurityUtils.getCurrentUser(userRepository);
+        User user = SecurityUtils.getCurrentUser();
 
         categoryRepository
                 .findByNameAndUser(category.getName(), user)
@@ -41,7 +39,7 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public List<Category> getAllCategories() {
 
-        User user = SecurityUtils.getCurrentUser(userRepository);
+        User user = SecurityUtils.getCurrentUser();
 
         return categoryRepository.findByUser(user);
     }
@@ -49,7 +47,7 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public Category updateCategory(Long id, Category category) {
 
-        User user = SecurityUtils.getCurrentUser(userRepository);
+        User user = SecurityUtils.getCurrentUser();
 
         Category existingCategory =
                 categoryRepository
@@ -67,7 +65,7 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public void deleteCategory(Long id) {
 
-        User user = SecurityUtils.getCurrentUser(userRepository);
+        User user = SecurityUtils.getCurrentUser();
 
         Category category =
                 categoryRepository

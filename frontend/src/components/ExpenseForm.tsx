@@ -1,19 +1,17 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
-import categoryService from "../services/categoryService";
-
 import type { Category } from "../types/Category";
 import type { ExpenseRequest } from "../types/Expense";
 
 interface ExpenseFormProps {
+  categories: Category[];
   initialData?: ExpenseRequest;
   onSubmit: (expense: ExpenseRequest) => Promise<void>;
   onCancel?: () => void;
 }
 
-function ExpenseForm({ initialData, onSubmit, onCancel }: ExpenseFormProps) {
-  const [categories, setCategories] = useState<Category[]>([]);
+function ExpenseForm({ categories, initialData, onSubmit, onCancel }: ExpenseFormProps) {
 
   const [title, setTitle] = useState("");
 
@@ -24,13 +22,6 @@ function ExpenseForm({ initialData, onSubmit, onCancel }: ExpenseFormProps) {
   const [description, setDescription] = useState("");
 
   const [categoryId, setCategoryId] = useState(0);
-
-  useEffect(() => {
-    categoryService
-      .getAll()
-      .then(setCategories)
-      .catch(() => toast.error("Failed to load categories"));
-  }, []);
 
   useEffect(() => {
     if (initialData) {

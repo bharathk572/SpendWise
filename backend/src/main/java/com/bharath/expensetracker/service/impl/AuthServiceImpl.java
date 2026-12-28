@@ -9,6 +9,7 @@ import com.bharath.expensetracker.exception.UserAlreadyExistsException;
 import com.bharath.expensetracker.repository.UserRepository;
 import com.bharath.expensetracker.security.JwtService;
 import com.bharath.expensetracker.service.AuthService;
+import com.bharath.expensetracker.security.CustomUserDetails;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -44,16 +45,14 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public AuthResponse login(LoginRequest request) {
 
-        authenticationManager.authenticate(
+        var authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
                         request.getEmail(),
                         request.getPassword()
                 )
         );
 
-        User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() ->
-                        new RuntimeException("User not found"));
+        User user = ((CustomUserDetails) authentication.getPrincipal()).getUser();
 
         String token = jwtService.generateToken(user.getEmail());
 

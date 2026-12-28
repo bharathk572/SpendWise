@@ -257,6 +257,7 @@ function Expenses() {
       {showForm && (
         <div>
           <ExpenseForm
+            categories={categories}
             initialData={editingExpense ?? undefined}
             onSubmit={editingExpense ? updateExpense : addExpense}
             onCancel={() => {

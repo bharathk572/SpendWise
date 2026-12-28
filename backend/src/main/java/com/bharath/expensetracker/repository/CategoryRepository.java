@@ -21,6 +21,5 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
             User user
     );
 
-    long countByUser(User user);
 
 }

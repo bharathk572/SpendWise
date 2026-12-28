@@ -4,6 +4,7 @@ import lombok.Builder;
 import lombok.Data;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Data
 @Builder
@@ -16,4 +17,5 @@ public class DashboardResponse {
     private Long totalTransactions;
 
     private Long totalCategories;
+    private List<ExpenseResponse> recentExpenses;
 }

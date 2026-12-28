@@ -7,18 +7,16 @@ import com.bharath.expensetracker.entity.Expense;
 import com.bharath.expensetracker.entity.User;
 import com.bharath.expensetracker.exception.CategoryNotFoundException;
 import com.bharath.expensetracker.exception.ExpenseNotFoundException;
-import com.bharath.expensetracker.exception.UserNotFoundException;
 import com.bharath.expensetracker.repository.CategoryRepository;
 import com.bharath.expensetracker.repository.ExpenseRepository;
-import com.bharath.expensetracker.repository.UserRepository;
 import com.bharath.expensetracker.service.ExpenseService;
 import com.bharath.expensetracker.specification.ExpenseSpecification;
 import lombok.RequiredArgsConstructor;
+
+import static com.bharath.expensetracker.util.SecurityUtils.getCurrentUser;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -31,7 +29,6 @@ public class ExpenseServiceImpl implements ExpenseService {
 
     private final ExpenseRepository expenseRepository;
     private final CategoryRepository categoryRepository;
-    private final UserRepository userRepository;
 
     @Override
     public ExpenseResponse addExpense(ExpenseRequest request) {
@@ -144,26 +141,11 @@ public class ExpenseServiceImpl implements ExpenseService {
     }
 
     /**
-     * Returns the currently authenticated user.
-     */
-    private User getCurrentUser() {
-
-        Authentication authentication =
-                SecurityContextHolder.getContext().getAuthentication();
-
-        String email = authentication.getName();
-
-        return userRepository.findByEmail(email)
-                .orElseThrow(() ->
-                        new UserNotFoundException("User not found"));
-    }
-
-    /**
      * Returns a category by ID.
      */
     private Category getCategory(Long categoryId) {
 
-        return categoryRepository.findById(categoryId)
+        return categoryRepository.findByIdAndUser(categoryId, getCurrentUser())
                 .orElseThrow(() ->
                         new CategoryNotFoundException("Category not found"));
     }

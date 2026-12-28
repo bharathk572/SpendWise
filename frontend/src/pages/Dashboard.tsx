@@ -28,18 +28,24 @@ export default function Dashboard() {
     dashboardService
       .getDashboard()
       .then((data) => {
-        if (active) setSummary(data);
+        if (!active) return;
+        setSummary(data);
+        if (data.recentExpenses) {
+          setRecent(data.recentExpenses);
+        } else {
+          // Older API versions return totals only during a rolling deploy.
+          expenseService
+            .search({ page: 0, size: 5, sortBy: "expenseDate", direction: "desc" })
+            .then((result) => {
+              if (active) setRecent(result.content);
+            })
+            .catch(() => {
+              if (active) setRecent(null);
+            });
+        }
       })
       .catch(() => {
         if (active) setSummary(null);
-      });
-    expenseService
-      .search({ page: 0, size: 5, sortBy: "expenseDate", direction: "desc" })
-      .then((data) => {
-        if (active) setRecent(data.content);
-      })
-      .catch(() => {
-        if (active) setRecent(null);
       });
     return () => {
       active = false;

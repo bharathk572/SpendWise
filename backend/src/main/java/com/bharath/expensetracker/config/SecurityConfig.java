@@ -79,6 +79,7 @@ public class SecurityConfig {
                 "OPTIONS"
         ));
 
+        configuration.setMaxAge(3600L);
         configuration.setAllowedHeaders(List.of("*"));
 
         configuration.setAllowCredentials(true);
@@ -101,6 +102,7 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
+                                "/ready",
                                 "/auth/**",
                                 "/swagger-ui/**",
                                 "/v3/api-docs/**"
